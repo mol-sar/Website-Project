@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-grain="off">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Archival Atelier — Interactive Prototype Folio</title>
+  <meta name="description" content="A modern-vintage digital specimen folio for interactive prototypes, UI studies, and technical builds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/tokens.css" />
+  <link rel="stylesheet" href="./assets/folio.css" />
+</head>
+<body>
+  <!-- Subtle optional archival paper grain -->
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <div class="atelier-shell">
+    <!-- LEFT SPECIMEN RAIL -->
+    <aside class="rail" id="rail" aria-label="Specimen index">
+      <div class="rail-header">
+        <a href="#top" class="brand" id="brandHome">
+          <span class="brand-mark" aria-hidden="true">§</span>
+          <div>
+            <div class="brand-title">Archival Atelier</div>
+            <div class="brand-sub">SPECIMEN FOLIO · VOL. I</div>
+          </div>
+        </a>
+        <button class="icon-btn mobile-close" id="closeRailBtn" aria-label="Close index">✕</button>
+      </div>
+
+      <div class="rail-controls">
+        <button class="search-trigger" id="openCmdBtn" type="button" aria-label="Open command palette">
+          <span>Search or jump…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <div class="filter-row" id="filterRow" role="tablist" aria-label="Filter by discipline"></div>
+      </div>
+
+      <nav class="specimen-list" id="specimenList" aria-label="Prototype specimens"></nav>
+
+      <footer class="rail-footer">
+        <div class="toggle-group">
+          <button class="pill-btn" id="themeToggle" type="button" title="Toggle light and dark theme">
+            <span class="dot"></span>
+            <span id="themeLabel">Vellum</span>
+          </button>
+          <button class="pill-btn" id="grainToggle" type="button" title="Toggle subtle archival paper grain">
+            Grain: <span id="grainLabel">Off</span>
+          </button>
+        </div>
+        <button class="pill-btn bookmark-trigger" id="openTrayBtn" type="button">
+          ★ Saved <span class="badge-count" id="bookmarkCount">0</span>
+        </button>
+      </footer>
+    </aside>
+
+    <!-- MAIN STAGE -->
+    <main class="stage" id="mainStage">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="openRailBtn" aria-label="Open specimen index">☰</button>
+          <div class="breadcrumb">
+            <span class="mono" id="activeCode">SPEC. 01</span>
+            <span class="sep">/</span>
+            <span id="activeCategory">UI/UX</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="frame-switch" id="frameSwitch" role="group" aria-label="Preview viewport frame">
+            <button data-frame="desktop" class="active" title="Desktop width">Desktop</button>
+            <button data-frame="tablet" title="Tablet width">Tablet</button>
+            <button data-frame="mobile" title="Mobile width">Mobile</button>
+          </div>
+          <button class="pill-btn accent" id="openInspectorBtn" type="button">Inspector</button>
+          <button class="icon-btn" id="starBtn" type="button" aria-label="Bookmark specimen" title="Bookmark specimen">☆</button>
+        </div>
+      </header>
+
+      <!-- FLOATING FOLIO SHEET -->
+      <article class="folio-sheet" id="folioSheet" aria-live="polite">
+        <span class="reg-mark tl" aria-hidden="true"></span>
+        <span class="reg-mark tr" aria-hidden="true"></span>
+        <span class="reg-mark bl" aria-hidden="true"></span>
+        <span class="reg-mark br" aria-hidden="true"></span>
+
+        <header class="sheet-head">
+          <div class="sheet-meta">
+            <span class="stamp" id="sheetStatus">PROTOTYPE</span>
+            <span class="mono muted" id="sheetYear">2026</span>
+          </div>
+          <h1 class="sheet-title" id="sheetTitle">Loading specimen…</h1>
+          <p class="sheet-summary" id="sheetSummary"></p>
+
+          <div class="sheet-metrics" id="sheetMetrics"></div>
+
+          <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="Specimen view modes">
+            <button role="tab" data-mode="hotspots" class="active">Interactive Hotspots</button>
+            <button role="tab" data-mode="loupe">Before / After Loupe</button>
+            <button role="tab" data-mode="embed">Live Stage</button>
+            <button role="tab" data-mode="notes">Architecture & Notes</button>
+          </div>
+        </header>
+
+        <!-- VIEWPORT CONTAINER -->
+        <section class="viewport-wrap">
+          <div class="viewport-frame frame-desktop" id="viewportFrame">
+            <div id="stageContent" class="stage-content"></div>
+          </div>
+        </section>
+
+        <footer class="sheet-foot">
+          <button class="nav-step" id="prevBtn" type="button">← Previous</button>
+          <button class="copy-link" id="copyLinkBtn" type="button">Copy deep-link</button>
+          <button class="nav-step" id="nextBtn" type="button">Next →</button>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <!-- INSPECTOR DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="inspectorDrawer" aria-label="Specimen inspector" hidden>
+    <div class="drawer-head">
+      <div>
+        <div class="mono muted">ARCHIVAL RECORD</div>
+        <h2 id="inspTitle">Specimen Details</h2>
+      </div>
+      <button class="icon-btn" id="closeInspectorBtn" aria-label="Close inspector">✕</button>
+    </div>
+    <div class="drawer-body" id="inspectorBody"></div>
+  </aside>
+
+  <!-- BOOKMARK TRAY -->
+  <aside class="drawer" id="trayDrawer" aria-label="Saved specimens" hidden>
+    <div class="drawer-head">
+      <div>
+        <div class="mono muted">CURATED SHORTLIST</div>
+        <h2>Saved Specimens</h2>
+      </div>
+      <button class="icon-btn" id="closeTrayBtn" aria-label="Close saved tray">✕</button>
+    </div>
+    <div class="drawer-body" id="trayBody"></div>
+    <div class="drawer-foot">
+      <button class="pill-btn accent full" id="exportMdBtn" type="button">Copy Markdown Shortlist</button>
+    </div>
+  </aside>
+
+  <!-- COMMAND PALETTE -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input type="search" id="cmdInput" placeholder="Jump to specimen, tag, or action (e.g., 'dark', 'mobile', 'Meli')…" autocomplete="off" />
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>
