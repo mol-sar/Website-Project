@@ -1,0 +1,127 @@
+[
+  {
+    "id": "SPEC. 01",
+    "slug": "meli-sarawak-platform",
+    "title": "Meli — Heritage Attire Platform",
+    "category": "Web & DB",
+    "year": "2026",
+    "status": "VERIFIED BUILD",
+    "role": "Platform & System Lead",
+    "summary": "Relational e-commerce and rental architecture for Sarawakian traditional attire with segregated inventory pools and role-guarded admin CRUD.",
+    "metrics": [
+      { "label": "Role", "value": "DB & System Lead" },
+      { "label": "Stack", "value": "PHP · MySQL · PDO" },
+      { "label": "Security", "value": "CSRF + RBAC" }
+    ],
+    "stack": ["PHP 8", "MySQL", "PDO", "HTML/CSS", "JavaScript"],
+    "decisions": "Separated rental availability tables from retail stock so simultaneous bookings cannot oversell ceremonial sets.",
+    "before": {
+      "title": "Flat Catalog Schema",
+      "desc": "Single product table mixing purchase and rental flags caused overlapping stock updates and fragile admin filters."
+    },
+    "after": {
+      "title": "Normalized Archival Schema",
+      "desc": "Dedicated categories, PDO prepared queries, admin-only CSRF tokens, and clean catalog category pills."
+    },
+    "hotspots": [
+      { "x": 24, "y": 32, "label": "Category Filter Rail", "note": "Loads normalized categories directly from MySQL via PDO so admins can add attire lines without touching templates." },
+      { "x": 72, "y": 54, "label": "Admin Role Gate", "note": "Every mutation endpoint checks session role and verifies a rotating CSRF token before committing changes." },
+      { "x": 48, "y": 78, "label": "Segregated Stock Logic", "note": "Rental date windows validate independently from retail checkout counts." }
+    ],
+    "embedUrl": "",
+    "repoUrl": "https://github.com/mol-sar/Meli"
+  },
+  {
+    "id": "SPEC. 02",
+    "slug": "jaga-anti-bullying-app",
+    "title": "JAGA — Educator Report Console",
+    "category": "Mobile",
+    "year": "2026",
+    "status": "PROTOTYPE",
+    "role": "Android UI & Dashboard Dev",
+    "summary": "Calm, lavender-accented Kotlin and Firebase reporting console designed for educators to triage student safety reports rapidly.",
+    "metrics": [
+      { "label": "Platform", "value": "Android / Kotlin" },
+      { "label": "Backend", "value": "Firebase" },
+      { "label": "Theme", "value": "Lavender Light/Dark" }
+    ],
+    "stack": ["Kotlin", "Firebase", "Material 3", "Android Studio"],
+    "decisions": "Prioritized high-contrast status pills and low-friction triage actions so educators can review reports without cognitive overload.",
+    "before": {
+      "title": "Dense Alert Feed",
+      "desc": "Unfiltered chronological rows buried urgent reports beneath resolved check-ins."
+    },
+    "after": {
+      "title": "Triaged Floating Cards",
+      "desc": "Status-grouped floating cards with quick escalation actions and clear timestamps."
+    },
+    "hotspots": [
+      { "x": 30, "y": 35, "label": "Priority Triage Queue", "note": "Floating summary cards surface unresolved submissions first with subtle lavender accents." },
+      { "x": 68, "y": 62, "label": "Case Audit Trail", "note": "One-tap status transitions keep a timestamped history synced to Firestore." }
+    ],
+    "embedUrl": "",
+    "repoUrl": "https://github.com/mol-sar"
+  },
+  {
+    "id": "SPEC. 03",
+    "slug": "the-midnight-payoff",
+    "title": "The Midnight Payoff — Detective UI",
+    "category": "Game & AR",
+    "year": "2026",
+    "status": "IN PROGRESS",
+    "role": "UI Artist & Unity Developer",
+    "summary": "Pixel-art deepfake forensics detective game featuring expressive character portraits and a crisp Steam-style achievement feedback controller.",
+    "metrics": [
+      { "label": "Engine", "value": "Unity 2D" },
+      { "label": "Art", "value": "Custom Pixel Art" },
+      { "label": "UX", "value": "Achievement Toasts" }
+    ],
+    "stack": ["Unity", "C#", "Pixel Art", "UI Toolkit"],
+    "decisions": "Paired cozy pixel-art portrait expressions with snappy, non-blocking toast notifications to reward forensic deductions.",
+    "before": {
+      "title": "Static Dialog Box",
+      "desc": "Plain text prompts lacked emotional feedback when clues were verified."
+    },
+    "after": {
+      "title": "Expressive Portrait & Toast Loop",
+      "desc": "Dynamic character expression swaps coupled with slide-in reward badges."
+    },
+    "hotspots": [
+      { "x": 28, "y": 46, "label": "Portrait State Machine", "note": "Swaps pixel-art expression frames automatically on clue suspicion or verification." },
+      { "x": 74, "y": 28, "label": "Achievement Controller", "note": "Queues non-blocking Steam-style unlock banners with subtle easing." }
+    ],
+    "embedUrl": "",
+    "repoUrl": "https://github.com/mol-sar"
+  },
+  {
+    "id": "SPEC. 04",
+    "slug": "sarawak-tourism-figma",
+    "title": "Sarawak Bio-Cultural Tourism",
+    "category": "UI/UX",
+    "year": "2026",
+    "status": "FIGMA STUDY",
+    "role": "Product Designer",
+    "summary": "Interactive mobile tourism prototype balancing editorial storytelling for Sarawak's heritage with fast route and site discovery.",
+    "metrics": [
+      { "label": "Tool", "value": "Figma Interactive" },
+      { "label": "Focus", "value": "Discovery UX" },
+      { "label": "Tokens", "value": "Dual Theme" }
+    ],
+    "stack": ["Figma", "Auto Layout", "Interactive Components"],
+    "decisions": "Used generous whitespace and serif plate headings so cultural narratives feel curated rather than cluttered.",
+    "before": {
+      "title": "List-Heavy Directory",
+      "desc": "Text-dense cards hid visual landmarks and made trip comparison slow."
+    },
+    "after": {
+      "title": "Editorial Specimen Flow",
+      "desc": "Visual plates with compact metadata badges and quick bookmark actions."
+    },
+    "hotspots": [
+      { "x": 50, "y": 36, "label": "Editorial Hero Plate", "note": "Frames each heritage site with crisp typography and quick contextual tags." },
+      { "x": 64, "y": 72, "label": "Quick Itinerary Drawer", "note": "Lets travelers bookmark stops without losing their scroll position." }
+    ],
+    "embedUrl": "",
+    "repoUrl": "https://mol-sar.github.io/Portfolio/"
+  }
+]
